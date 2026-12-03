@@ -12,11 +12,7 @@ from ai_assisted_commits import (
     CommitStats,
     GitCommandRunner,
     analyze_commits,
-    get_commit_body,
-    get_commit_hashes,
-    get_commit_oneline,
     is_ai_assisted,
-    is_merge_commit,
 )
 
 

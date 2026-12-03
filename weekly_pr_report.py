@@ -1067,7 +1067,7 @@ class PRReportGenerator:
 
         with open(output_path, 'w') as f:
             # Header
-            f.write(f"# Weekly PR Report: openshift/hypershift\n")
+            f.write("# Weekly PR Report: openshift/hypershift\n")
             f.write(f"**Period:** {self.since_date} to {self.end_date}\n")
 
             # Count by repo
@@ -1303,7 +1303,7 @@ class PRReportGenerator:
             if pr['wasDraft'] and pr['draftToReadyHours']:
                 f.write(f"- Ready: {pr['readyAt']} (Draft→Ready: {pr['draftToReadyHours']:.1f} hours)\n")
             else:
-                f.write(f"- Ready: Created ready\n")
+                f.write("- Ready: Created ready\n")
             f.write(f"- Merged: {pr['mergedAt']} (Ready→Merge: {pr['readyToMergeHours']:.1f} hours)\n\n")
 
             # OCPSTRAT Impact
@@ -1318,7 +1318,6 @@ class PRReportGenerator:
 
     def _generate_impact_statement(self, pr: Dict) -> str:
         """Generate an OCPSTRAT impact statement based on PR data and Jira info"""
-        title = pr['title'].lower()
         labels = [label.lower() for label in pr['labels']]
 
         # Try to use Jira ticket description for better context
@@ -1329,7 +1328,6 @@ class PRReportGenerator:
 
                     # Use Jira summary and description for richer impact statement
                     summary = jira_info.get('summary', '')
-                    description = jira_info.get('description', '')
 
                     # If we have an OCPSTRAT parent, use its context
                     if jira_info.get('ocpstrat'):
@@ -1359,14 +1357,22 @@ class PRReportGenerator:
         title = pr['title'].lower()
 
         # Common patterns
-        if 'aws' in title: return 'AWS platform support'
-        if 'azure' in title or 'aro' in title: return 'Azure platform support'
-        if 'gcp' in title: return 'GCP platform support'
-        if 'nodepool' in title: return 'NodePool management'
-        if 'hosted' in title or 'hcp' in title: return 'hosted control plane'
-        if 'cli' in title: return 'CLI tooling'
-        if 'operator' in title: return 'operator functionality'
-        if 'test' in title: return 'testing infrastructure'
+        if 'aws' in title:
+            return 'AWS platform support'
+        if 'azure' in title or 'aro' in title:
+            return 'Azure platform support'
+        if 'gcp' in title:
+            return 'GCP platform support'
+        if 'nodepool' in title:
+            return 'NodePool management'
+        if 'hosted' in title or 'hcp' in title:
+            return 'hosted control plane'
+        if 'cli' in title:
+            return 'CLI tooling'
+        if 'operator' in title:
+            return 'operator functionality'
+        if 'test' in title:
+            return 'testing infrastructure'
 
         return 'core functionality'
 
@@ -2294,7 +2300,7 @@ async def main():
             total_patches = sum(len(d.get('files', [])) for d in successful.values())
             vendor_skipped = total_files - total_patches
 
-            print(f"\n  Deep analysis summary:")
+            print("\n  Deep analysis summary:")
             print(f"    PRs fetched:    {len(successful)}/{len(diffs)}")
             print(f"    Total files:    {total_files} ({vendor_skipped} vendor files skipped)")
             print(f"    Lines changed:  +{total_additions} -{total_deletions}")
