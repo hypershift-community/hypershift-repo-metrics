@@ -1,0 +1,18 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Packaging and build artifacts
+*.egg-info/
+*.egg
+build/
+dist/
+
+# Local environment files that may hold credentials
+.env
